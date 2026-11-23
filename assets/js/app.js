@@ -18,6 +18,22 @@ const PDF_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.w
 const API_URL = "https://api.openai.com/v1/chat/completions";
 const $ = (id) => document.getElementById(id);
 
+// Status text that ends with "…" (working) shows as a wave of glowing letters, left to right. Any other text is plain.
+function waveStatus(el, text) {
+  el.classList.remove("wave");
+  el.removeAttribute("aria-label");
+  if (!text || !/(…|\.\.\.)$/.test(text)) { el.textContent = text || ""; return; }
+  el.textContent = "";
+  [...text].forEach((ch, i) => {
+    const s = document.createElement("span");
+    s.textContent = ch;
+    s.style.setProperty("--i", i);
+    el.appendChild(s);
+  });
+  el.classList.add("wave");
+  el.setAttribute("aria-label", text);
+}
+
 let dir = null;
 
 // Build the tab buttons from TABS.
@@ -682,7 +698,7 @@ async function imageToDataUrl(file, maxSide = 2000) {
 $("convertBtn").addEventListener("click", async () => {
   const message = $("message").value.trim();
   const attached = attachments.slice();
-  const status = (t) => ($("status").textContent = t);
+  const status = (t) => waveStatus($("status"), t);
   const tab = TABS[selectedTab()];
   const lists = [["prompts", "items", tab.list]];
   if (!message && !attached.length) return status("Paste a message or attach a file.");

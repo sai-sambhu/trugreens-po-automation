@@ -8,7 +8,7 @@ const WASTE_LOCATION = "Trugreens";
 const WASTE_APPROVER = "Kanchana";
 
 const wLog = (t) => { $("wLog").textContent += new Date().toTimeString().slice(0, 8) + "  " + t + "\n"; };
-const wStatus = (t) => ($("wStatus").textContent = t);
+const wStatus = (t) => waveStatus($("wStatus"), t);
 
 /* ---------- folder (same folder as the Purchase Order tab) ---------- */
 function wShowFolder() {
