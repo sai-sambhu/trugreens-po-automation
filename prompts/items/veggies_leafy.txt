@@ -55,6 +55,7 @@ Sweet Corn 1 Pc	50	Count
 English Keera / English Cucumber	42	Weight
 Chikkudu / Beans Broad 	36	Weight
 Grees Peas	37	Weight
+Green Peas	72	Count
 Dondakaya	30	Weight
 Bajji Mirchi	6	Weight
 Lobia	40	Weight
