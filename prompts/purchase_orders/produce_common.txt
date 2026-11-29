@@ -13,6 +13,8 @@ Grams are not a different unit: for a Weight item, "450 gram" / "450 gm" / "450g
 
 A decimal quantity (25.5 kg) is normal for Weight items and never a reason to invent a piece conversion.
 
+FRACTIONS: a quantity written as a fraction is a normal number, never a reason for unmatched_items or a warning. Read the slash as division: "1/2 kg" or "1/2kg" = 0.5, "1/4 kg" = 0.25, "3/4 kg" = 0.75, "1 1/2 kg" = 1.5 (a whole number then a fraction are added), "2 1/4 kg" = 2.25. Examples: "Chow chow- 1/2kg-20rs" -> quantity 0.5, line_total 20; "Carrot-1 1/2kg-60rs" -> quantity 1.5, line_total 60. The "-20rs" or "20" after the unit is the amount, not part of the fraction. For a Count (pc) item, "1/2 pc" is not a whole piece: put it in unmatched_items.
+
 When the message unit differs from the item's unit (for example "4kg" for a Count item, or "10 pc" for a Weight item):
 a. If THIS EXACT item is in MANUAL CONVERSION OVERRIDES below (never reuse one item's factor for another, even a similar one), convert with that factor and give the quantity in the item's unit. No warning needed: the page records the conversion. This covers kg <-> pieces ("1 kg = 25 pc") and container units such as box, bag or gala ("1 box = 23 kg": 2 boxes of Tomatoes = 46 kg).
 b. If there is NO rule, do NOT estimate or invent a factor and NEVER just relabel the number ("5kg" of a Count item is NOT "5 pc", "6pc" of a Weight item is NOT "6 kg"). Put the line in "unmatched_items" with its line_total and a reason such as "Unit mismatch: <item> is Count (pc) in the DB but the message gave kg, and there is no conversion rule."

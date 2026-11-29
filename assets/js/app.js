@@ -257,6 +257,14 @@ function parseOverrides(promptText) {
   return { perKg, perUnit };
 }
 
+// "1/2kg" -> "0.5kg", "1 1/2 kg" -> "1.5 kg". Only a fraction that sits right before a unit is changed, so dates like 20/11/2026 stay as they are.
+function fractionsToDecimals(t) {
+  const unit = "(?=\\s*(?:kgs?|kilos?|pcs?|pieces?|pacs?|packs?|grams?|gms?|g|box|boxes|bag|bags|gala|dozen)\\b)";
+  return String(t)
+    .replace(new RegExp("(\\d+)\\s+(\\d+)\\s*/\\s*(\\d+)" + unit, "gi"), (m, w, n, d) => String(Number(w) + Number(n) / Number(d)))
+    .replace(new RegExp("(\\d+)\\s*/\\s*(\\d+)" + unit, "gi"), (m, n, d) => String(Number(n) / Number(d)));
+}
+
 function validate(orders, catalog, defaultUnit, overrides, rowCheck) {
   const issues = [];
   const words = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ").filter((x) => x.length > 2);
@@ -310,7 +318,7 @@ function validate(orders, catalog, defaultUnit, overrides, rowCheck) {
         // Message used another unit than the DB: only allowed for items with a rule in the prompt, and the maths must match.
         const key = entry.name.toLowerCase();
         const rules = overrides || { perKg: {}, perUnit: {} };
-        const text = String(it.message_text || "");
+        const text = fractionsToDecimals(it.message_text || "");
         // Lists without a unit column (Victory) are all pc and never converted, so "1Kg" in an item name or "Kgs" in the per column is not a unit mismatch.
         const converts = Boolean(entry.unit);
         const cont = converts ? text.match(/([\d.]+)\s*(box|boxes|bag|bags|gala)\b/i) : null;
