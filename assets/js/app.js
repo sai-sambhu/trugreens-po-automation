@@ -798,6 +798,15 @@ $("convertBtn").addEventListener("click", async () => {
           issues.push({ level: "bad", label: (o.delivery_date || "") + " / " + (o.vendor || ""),
             text: "The line amounts add up to " + o.computed_total + " but the invoice total is " + o.stated_total + ". At least one row (quantity or amount) was misread; check the rows against the invoice." });
       });
+    // The user wrote a "Note:" at the end of the message: it can change a conversion or a quantity on purpose, so those
+    // maths checks (which only know the prompt's own rules) become warnings to look at. Unmatched items, vendor, SKU and totals stay blocking.
+    if (/^\s*notes?\s*[:\-\u2013]/im.test(message))
+      issues.forEach((i) => {
+        if (i.level === "bad" && /does not match the rule|already gives|no conversion rule|there is no rule for|must be entered in|add up to .* but .* was entered/.test(i.text)) {
+          i.level = "warn";
+          i.text += " (Your Note changed this on purpose, so it is only a warning. Please check this line.)";
+        }
+      });
     const clean = !issues.some((i) => i.level === "bad");
 
     if (clean) {

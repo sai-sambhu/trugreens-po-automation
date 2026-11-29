@@ -99,6 +99,15 @@
   .modalbody img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .modalbody iframe { width: 100%; height: 100%; border: 0; }
 
+  /* what's new pop-up */
+  .newsbox { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px; width: min(460px, 100%);
+    padding: 20px 22px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .newshead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 17px; }
+  .newsdot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .newsver { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .newslist { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; }
+  .newsfoot { display: flex; justify-content: flex-end; }
+
   /* buttons */
   button { font: inherit; font-size: 14px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
     border-radius: 9px; padding: 7px 14px; cursor: pointer; transition: background .15s, border-color .15s; }

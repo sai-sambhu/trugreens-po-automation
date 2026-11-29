@@ -58,6 +58,16 @@ NON-ITEM CHARGES
 Lines like "Transportation-Hamali-200rs" or "Hamali-220" are not items: put them in "additional_charges": {"description": "...", "amount": ...}.
 
 ===========================================================
+USER NOTE (only when the message has one)
+===========================================================
+At the very end of the message the user MAY add a line that starts with "Note:" (also "NOTE:", "Note -", "Notes:"), and the note may run over several lines to the end. It is a direct instruction from the user for THIS message only, about how to read or convert it (for example which item a vendor word means, a quantity or unit to use, a vendor or date to use). Follow it, even where it differs from a default rule or example in these prompts, because the user knows this delivery.
+- The note is not an item line: never put it in "items", "unmatched_items" or "additional_charges".
+- The note never breaks the basics: every "name" and "sku" still comes exactly from items.txt (if the note names an item that is not in items.txt, put the line in "unmatched_items" and say so), units still follow the list's Count or Weight column, and the output is still only the JSON in the schema below.
+- When you applied the note, add a short entry to "warnings" such as "Applied user note: <the instruction in a few words>". If the note cannot be followed (it contradicts itself or the list), do what you safely can and say in "warnings" what you could not do.
+- It applies only to the lines it is about. Every other line is converted by the normal rules.
+- A message with no "Note:" line is converted exactly as usual. Never invent a note, and a word "note" in the middle of an item line is just part of that line.
+
+===========================================================
 OUTPUT SCHEMA
 ===========================================================
 {
