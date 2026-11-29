@@ -9,6 +9,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import (
     ElementClickInterceptedException,
     NoSuchElementException,
@@ -200,6 +201,35 @@ def click_item_result(driver, sku, timeout=20):
         time.sleep(0.3)
 
 
+def open_item_dropdown(driver, wait):
+    """Open the item dropdown in the quick-add tab and wait for its search box.
+
+    On a slow computer the tab can still be loading when the dropdown is clicked: the box only gets the blue focus
+    outline and the list never opens. So: wait a moment, click, and if no search box shows up try again, then the
+    keyboard, then the page's own select2 'open' call.
+    """
+    select_xpath = QUICK_ADD + "//select[contains(@class, 'js_select-inventory-item-v2')]"
+    for attempt in range(1, 5):
+        try:
+            toggle = wait.until(EC.element_to_be_clickable((By.XPATH, ITEM_DROPDOWN_TOGGLE_XPATH)))
+            if attempt == 1:
+                time.sleep(1)  # let the tab finish loading
+                safe_click(driver, toggle)
+            elif attempt == 2:
+                safe_click(driver, toggle)
+            elif attempt == 3:
+                toggle.send_keys(Keys.ARROW_DOWN)  # select2 opens from the keyboard too
+            else:
+                driver.execute_script("if (window.jQuery) { jQuery(arguments[0]).select2('open'); }",
+                                      driver.find_element(By.XPATH, select_xpath))
+            WebDriverWait(driver, 6 if attempt == 1 else 4).until(
+                EC.visibility_of_element_located((By.XPATH, SELECT2_SEARCH_INPUT_XPATH)))
+            return
+        except (TimeoutException, StaleElementReferenceException):
+            print(f"The item dropdown did not open (attempt {attempt} of 4), trying another way...")
+    raise RuntimeError("The item dropdown in the quick-add tab would not open. Check the saved screenshot in the debug folder.")
+
+
 def main():
     with open(PURCHASE_ORDERS_JSON_PATH) as f:
         data = json.load(f)
@@ -291,8 +321,7 @@ def main():
         buying_price = item["buying_price_per_unit"]
 
         if index == 0:
-            item_toggle = wait.until(EC.element_to_be_clickable((By.XPATH, ITEM_DROPDOWN_TOGGLE_XPATH)))
-            safe_click(driver, item_toggle)
+            open_item_dropdown(driver, wait)
 
         item_search_term = str(item["sku"]).zfill(4)
 
