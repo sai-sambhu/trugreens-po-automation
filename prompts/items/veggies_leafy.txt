@@ -121,3 +121,4 @@ Thotakura / Amaranthus	88	Count
 Spring Onion / Ulli Kadalu	94	Count
 Methi / Menthi - Small	89	Count
 Gangavalli	87	Count
+Tamalapaku	5003	Count

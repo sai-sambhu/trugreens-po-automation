@@ -106,6 +106,10 @@
   .newsdot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
   .newsver { margin-left: auto; font-size: 12px; color: var(--muted); }
   .newslist { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; }
+  .newsold { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 16px; }
+  .newsoldhead { font-size: 12px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+  .newslist.old { margin: 0; font-size: 13px; color: var(--muted); }
+  .newsbox { max-height: 88vh; overflow: auto; }
   .newsfoot { display: flex; justify-content: flex-end; }
 
   /* buttons */
