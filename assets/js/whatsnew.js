@@ -5,17 +5,17 @@
    - After 24 hours: it shows ONE time (the first open), then never again for that release.
    - A new release number brings a new pop-up. "version" must equal APP_RELEASE or nothing is shown. */
 window.WHATS_NEW = {
-  version: "1.4.15",
-  date: "2026-12-02T14:14:00+05:30",
+  version: "1.4.16",
+  date: "2026-12-30T21:43:00+05:30",
   title: "What's new",
   items: [
-    "New items added: Tamalapaku (SKU 5003), Victory Chaya Pasupu 200g (SKU 1245535) and Victory Anasa Flower 100Gm (SKU 1245377)."
+    "Curry leaves: 1 katta = 100 pcs. If the kg is written in brackets, the kg is used (1 kg = 10 pcs)."
   ],
   // The last 2 or 3 older changes, shown smaller under "Earlier". At each push: move the old "items" here, drop the oldest.
   earlier: [
+    "New items added: Tamalapaku (SKU 5003), Victory Chaya Pasupu 200g (SKU 1245535) and Victory Anasa Flower 100Gm (SKU 1245377).",
     "Add a \"Note:\" line at the end of a message to tell the AI something about that message (for example which item a word means). Works for purchase orders and waste.",
-    "Fractions like 1/2 kg and 1 1/2 kg are now read correctly and no longer blocked.",
-    "Round Sorakaya / Round Bottle Guard is now its own item (Weight), separate from plain Sorakaya (Count)."
+    "Fractions like 1/2 kg and 1 1/2 kg are now read correctly and no longer blocked."
   ]
 };
 
